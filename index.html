@@ -1,0 +1,39 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html ng-app="alumniApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Alumni Events</title>
+  <link rel="stylesheet" href="app/assets/css/styles.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular-animate.min.js"></script>
+
+  <!-- App Scripts -->
+  <script src="app/app.module.js"></script>
+  <script src="app/controllers/eventController.js"></script>
+  <script src="app/services/eventService.js"></script>
+  <script src="app/services/eventFactory.js"></script>
+  <script src="app/directives/eventCard.js"></script>
+  <script src="app/filters/eventFilters.js"></script>
+  <script src="app/animations/animations.js"></script>
+</head>
+<body ng-controller="eventController as ec">
+
+  <div class="container">
+    <h1>Alumni Events</h1>
+
+    <!-- Event Filter -->
+    <input type="text" ng-model="searchText" placeholder="Search by title or location..." />
+
+    <!-- Add Event Button -->
+    <button ng-click="ec.addSampleEvent()">Add Sample Event</button>
+
+    <!-- Events List -->
+    <div class="event-list">
+      <event-card ng-repeat="event in ec.events | filter:searchText | upcomingEvents"
+                  event="event"></event-card>   
+    </div>
+  </div>
+
+</body>
+</html>

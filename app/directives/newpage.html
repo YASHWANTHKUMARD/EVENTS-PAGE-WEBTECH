@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AngularJS .filter Example</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-app="myApp" ng-controller="MainController">
+
+  <h2>Custom Filter using .filter()</h2>
+  
+  <p>Original: {{ word }}</p>
+  <p>Reversed (using filter): {{ word | reverse }}</p>
+
+  <script>
+    var app = angular.module("myApp", []);
+
+    // ✅ Define a custom filter
+    app.filter("reverse", function() {
+      return function(input) {
+        if (!input) return "";
+        return input.split("").reverse().join("");
+      };
+    });
+
+    // ✅ Controller
+    app.controller("MainController", function($scope) {
+      $scope.word = "AngularJS";
+    });
+  </script>
+</body>
+</html>
